@@ -1,5 +1,5 @@
 "use client";
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,13 +11,14 @@ type Action = (s: Result | undefined, fd: FormData) => Promise<Result>;
 export function ActionForm({ action, children, submit, className, resetOnSuccess = false, variant = "primary" }: {
   action: Action; children: React.ReactNode; submit: string; className?: string; resetOnSuccess?: boolean; variant?: "primary" | "accent" | "outline";
 }) {
+  const formRef = useRef<HTMLFormElement>(null);
   const [state, formAction, pending] = useActionState(async (s: Result | undefined, fd: FormData) => action(s, fd), undefined);
   useEffect(() => {
     if (!state) return;
-    if (state.ok) toast.success(state.message); else toast.error(state.message);
-  }, [state]);
+    if (state.ok) { toast.success(state.message); if (resetOnSuccess) formRef.current?.reset(); } else toast.error(state.message);
+  }, [state, resetOnSuccess]);
   return (
-    <form action={formAction} className={className ?? "grid gap-4"} key={resetOnSuccess && state?.ok ? Date.now() : "f"}>
+    <form ref={formRef} action={formAction} className={className ?? "grid gap-4"}>
       {children}
       <div><Button type="submit" variant={variant} disabled={pending}>{pending && <Loader2 className="h-4 w-4 animate-spin" />}{submit}</Button></div>
     </form>

@@ -20,7 +20,7 @@ export function DashboardShell({ role, name, email, unread, children }: { role: 
 
   const isActive = (href: string) => (href === base ? pathname === base : pathname === href || (pathname.startsWith(href + "/") && !items.some((i) => i.href !== href && i.href.startsWith(href + "/") && pathname.startsWith(i.href))));
 
-  const Nav = ({ compact }: { compact?: boolean }) => (
+  const renderNav = (compact?: boolean) => (
     <nav aria-label="Navigasi dashboard" className="grid gap-1 px-3 pb-6">
       {items.map((i) => {
         const active = isActive(i.href);
@@ -42,7 +42,7 @@ export function DashboardShell({ role, name, email, unread, children }: { role: 
         <div className={cn("flex h-16 items-center border-b border-border px-4", collapsed && "justify-center px-0")}>
           {collapsed ? <Link href="/" aria-label="LesKu"><img src="/icon.png" alt="LesKu" className="h-9 w-9" /></Link> : <Logo href={base} />}
         </div>
-        <div className="flex-1 overflow-y-auto pt-4"><Nav compact={collapsed} /></div>
+        <div className="flex-1 overflow-y-auto pt-4">{renderNav(collapsed)}</div>
         <button onClick={() => setCollapsed((v) => !v)} className="m-3 hidden items-center justify-center gap-2 rounded-xl border border-border py-2 text-xs font-semibold text-muted-foreground hover:bg-muted lg:flex" aria-label="Ciutkan sidebar">
           {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <><PanelLeftClose className="h-4 w-4" /> Ciutkan</>}
         </button>
@@ -52,7 +52,7 @@ export function DashboardShell({ role, name, email, unread, children }: { role: 
       {open && <div className="fixed inset-0 z-40 bg-black/50 md:hidden" onClick={() => setOpen(false)} aria-hidden />}
       <aside className={cn("fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col bg-card shadow-2xl transition-transform duration-200 md:hidden", open ? "translate-x-0" : "-translate-x-full")} aria-hidden={!open}>
         <div className="flex h-16 items-center justify-between border-b border-border px-4"><Logo href={base} /><button onClick={() => setOpen(false)} aria-label="Tutup menu" className="grid h-10 w-10 place-items-center rounded-xl hover:bg-muted"><X className="h-5 w-5" /></button></div>
-        <div className="flex-1 overflow-y-auto pt-4"><Nav /></div>
+        <div className="flex-1 overflow-y-auto pt-4">{renderNav()}</div>
       </aside>
 
       <div className={cn("transition-[padding] duration-200", collapsed ? "md:pl-[76px]" : "md:pl-64")}>
