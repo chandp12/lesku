@@ -34,7 +34,7 @@ export default async function TeacherDetail({ params }: Props) {
         <div className="grid gap-6">
           <Card className="overflow-hidden">
             <div className="flex flex-col gap-6 p-6 sm:flex-row sm:p-8">
-              <div className="h-36 w-36 shrink-0 overflow-hidden rounded-3xl sm:h-40 sm:w-40"><AvatarArt name={t.name} hue={t.hue} /></div>
+              <div className="h-36 w-36 shrink-0 overflow-hidden rounded-3xl sm:h-40 sm:w-40">{t.avatarUrl ? <img src={t.avatarUrl} alt={`Foto ${t.name}`} className="h-full w-full object-cover" /> : <AvatarArt name={t.name} hue={t.hue} />}</div>
               <div>
                 <div className="flex flex-wrap items-center gap-2"><Badge tone="primary"><BadgeCheck className="h-3.5 w-3.5" /> Terverifikasi LesKu</Badge><Badge tone={t.available ? "success" : "warning"}>{t.available ? "Tersedia" : "Jadwal penuh"}</Badge></div>
                 <h1 className="mt-3 text-3xl font-extrabold tracking-tight">{t.name}</h1>
@@ -82,7 +82,7 @@ export default async function TeacherDetail({ params }: Props) {
                 <span key={d} className={`grid h-9 place-items-center rounded-lg text-xs font-bold ${t.days.includes(d) ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>{d}</span>
               ))}</div>
             </div>
-            <ButtonLink href="/dashboard/orang-tua/permintaan" className="w-full" variant="accent" size="lg">Ajukan Les</ButtonLink>
+            <ButtonLink href={`/dashboard/orang-tua/permintaan/baru?guru=${encodeURIComponent(t.name)}`} className="w-full" variant="accent" size="lg">Ajukan Les</ButtonLink>
             <p className="mt-3 flex items-start gap-2 text-xs text-muted-foreground"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Penugasan resmi dan jadwal ditetapkan admin LesKu setelah pencocokan.</p>
             {source === "demo" && <p className="mt-3 rounded-lg bg-orange-500/10 p-2.5 text-xs font-medium">Profil ini adalah data demonstrasi (simulasi).</p>}
           </Card>

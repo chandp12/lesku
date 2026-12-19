@@ -9,7 +9,7 @@ export function TeacherCard({ t }: { t: DemoTeacher }) {
   return (
     <Link href={`/guru/${t.id}`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-all hover:-translate-y-1 hover:shadow-pop">
       <div className="relative aspect-[5/3] overflow-hidden">
-        <AvatarArt name={t.name} hue={t.hue} className="transition-transform duration-500 group-hover:scale-105" />
+        {t.avatarUrl ? <img src={t.avatarUrl} alt={`Foto ${t.name}`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /> : <AvatarArt name={t.name} hue={t.hue} className="transition-transform duration-500 group-hover:scale-105" />}
         <div className="absolute left-3 top-3"><Badge tone={t.available ? "success" : "warning"}>{t.available ? "Tersedia" : "Penuh"}</Badge></div>
         <div className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-card/95 px-2.5 py-1 text-xs font-bold shadow-card">
           <BadgeCheck className="h-3.5 w-3.5 text-primary" /> Terverifikasi

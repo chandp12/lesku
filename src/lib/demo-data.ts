@@ -23,6 +23,7 @@ export interface DemoTeacher {
   available: boolean;
   hue: number;
   days: string[];
+  avatarUrl?: string | null;
 }
 
 export const demoTeachers: DemoTeacher[] = [
