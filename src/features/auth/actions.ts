@@ -65,7 +65,21 @@ async function register(role: "PARENT" | "TEACHER", fd: FormData): Promise<Actio
       data: { full_name: parsed.data.full_name, phone: parsed.data.phone, role },
     },
   });
-  if (error) return { error: error.message.includes("registered") ? "Email sudah terdaftar." : "Pendaftaran gagal. Coba lagi." };
+  if (error) {
+    const code = (error as { code?: string }).code;
+    const map: Record<string, string> = {
+      email_address_invalid: "Alamat email ditolak. Gunakan alamat email asli yang aktif (bukan email contoh/uji).",
+      user_already_exists: "Email sudah terdaftar. Silakan masuk.",
+      weak_password: "Kata sandi terlalu lemah. Gunakan minimal 8 karakter dengan huruf dan angka.",
+      over_email_send_rate_limit: "Terlalu banyak email verifikasi dikirim. Tunggu beberapa menit lalu coba lagi.",
+      over_request_rate_limit: "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
+      signup_disabled: "Pendaftaran sedang dinonaktifkan.",
+      email_provider_disabled: "Pendaftaran dengan email sedang dinonaktifkan.",
+    };
+    console.error("[signup-error]", code, error.message);
+    if (code && map[code]) return { error: map[code] };
+    return { error: error.message.includes("registered") ? "Email sudah terdaftar." : "Pendaftaran gagal. Coba lagi." };
+  }
   redirect("/verifikasi-email");
 }
 
